@@ -15,7 +15,11 @@ return {
   root_markers = { '.git' },
   settings = {
     powershell = {
-      codeFormatting = { Preset = 'OTBS' },
+      codeFormatting = {
+        Preset = 'OTBS',
+        pipelineIndentationStyle = 'None',
+        alignPropertyValuePairs = false,
+      },
       rename = { acceptDisclaimer = true },
     },
   },

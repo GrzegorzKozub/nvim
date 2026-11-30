@@ -8,6 +8,7 @@ local formatters = {
   json = { 'prettier' },
   jsonc = { 'prettier' },
   lua = { 'stylua' },
+  ps1 = { 'trim_whitespace', lsp_format = 'last' },
   python = { 'ruff_format', 'ruff_organize_imports' },
   rust = { 'rustfmt' },
   terraform = { 'terraform_fmt' },
