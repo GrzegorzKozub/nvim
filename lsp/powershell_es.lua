@@ -16,9 +16,28 @@ return {
   settings = {
     powershell = {
       codeFormatting = {
-        Preset = 'OTBS',
-        pipelineIndentationStyle = 'None',
+        Preset = 'Custom',
+        ignoreOneLineBlock = true,
+        newLineAfterCloseBrace = false,
+        newLineAfterOpenBrace = true,
+        openBraceOnSameLine = true,
+
         alignPropertyValuePairs = false,
+        pipelineIndentationStyle = 'IncreaseIndentationForFirstPipeline',
+
+        addWhitespaceAroundPipe = true,
+        trimWhitespaceAroundPipe = true,
+        whitespaceAfterSeparator = true,
+        whitespaceAroundOperator = true,
+        whitespaceBeforeOpenBrace = true,
+        whitespaceBeforeOpenParen = true,
+        whitespaceBetweenParameters = true,
+        whitespaceInsideBrace = true,
+
+        autoCorrectAliases = true,
+        avoidSemicolonsAsLineTerminators = true,
+        useConstantStrings = true,
+        useCorrectCasing = true,
       },
       rename = { acceptDisclaimer = true },
     },

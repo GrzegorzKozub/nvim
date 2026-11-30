@@ -8,7 +8,6 @@ local formatters = {
   json = { 'prettier' },
   jsonc = { 'prettier' },
   lua = { 'stylua' },
-  ps1 = { 'trim_whitespace', lsp_format = 'last' },
   python = { 'ruff_format', 'ruff_organize_imports' },
   rust = { 'rustfmt' },
   terraform = { 'terraform_fmt' },
@@ -19,7 +18,9 @@ local formatters = {
   ['_'] = { 'trim_whitespace' },
 }
 
-if vim.fn.has 'win32' == 0 then
+if vim.fn.has 'win32' == 1 then
+  formatters.ps1 = { 'trim_whitespace', lsp_format = 'last' }
+else
   formatters.sh = { 'shfmt' }
 end
 
