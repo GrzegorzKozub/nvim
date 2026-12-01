@@ -2,11 +2,8 @@ local server = vim.fn.stdpath 'data' .. '/mason/packages/powershell-editor-servi
 local temp = vim.fn.stdpath 'cache' .. '/powershell_es'
 
 local cmd = ("& '%s/PowerShellEditorServices/Start-EditorServices.ps1' \z
-  -BundledModulesPath '%s' -AdditionalModules @() \z
-  -LogLevel Normal -LogPath '%s' \z
-  -SessionDetailsPath '%s/session.json' \z
-  -FeatureFlags @() \z
-  -HostName nvim -HostProfileId 0 -HostVersion 1.0.0 \z
+  -BundledModulesPath '%s' -HostName nvim -LanguageServiceOnly \z
+  -LogLevel Warning -LogPath '%s' -SessionDetailsPath '%s/session.json' \z
   -Stdio"):format(server, server, temp, temp)
 
 return {
