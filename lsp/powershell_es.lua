@@ -16,14 +16,20 @@ return {
   settings = {
     powershell = {
       codeFormatting = {
-        Preset = 'Custom',
+        -- https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules/readme
+        -- https://github.com/PowerShell/vscode-powershell/blob/main/package.json
+
+        Preset = 'Custom', -- presets override the brace settings below
         ignoreOneLineBlock = true,
         newLineAfterCloseBrace = false,
         newLineAfterOpenBrace = true,
         openBraceOnSameLine = true,
 
-        alignPropertyValuePairs = false,
+        -- indentation size and kind come from shiftwidth and expandtab
         pipelineIndentationStyle = 'IncreaseIndentationForFirstPipeline',
+
+        alignEnumMemberValues = false,
+        alignPropertyValuePairs = false,
 
         addWhitespaceAroundPipe = true,
         trimWhitespaceAroundPipe = true,
