@@ -40,12 +40,26 @@ function M.config()
     end,
     formatters = {
       organize_imports = {
-        format = function(_self, _ctx, lines, callback)
-          vim.lsp.buf.code_action {
-            apply = true,
-            context = { only = { 'source.organizeImports' } },
-          }
-          callback(nil, lines)
+        format = function(_self, ctx, lines, callback)
+          local scratch = vim.api.nvim_create_buf(false, true)
+          vim.api.nvim_buf_set_lines(scratch, 0, -1, false, lines)
+          local client = vim.lsp.get_clients({ bufnr = ctx.buf, name = 'ts_ls' })[1]
+          local response = client
+            and client:request_sync('textDocument/codeAction', {
+              textDocument = { uri = vim.uri_from_bufnr(ctx.buf) },
+              range = {
+                start = { line = 0, character = 0 },
+                ['end'] = { line = #lines, character = 0 },
+              },
+              context = { only = { 'source.organizeImports' }, diagnostics = {} },
+            }, 1000, ctx.buf)
+          for _, action in ipairs(response and response.result or {}) do
+            for _, change in ipairs(action.edit.documentChanges) do
+              vim.lsp.util.apply_text_edits(change.edits, scratch, client.offset_encoding)
+            end
+          end
+          callback(nil, vim.api.nvim_buf_get_lines(scratch, 0, -1, false))
+          vim.api.nvim_buf_delete(scratch, { force = true })
         end,
       },
     },
