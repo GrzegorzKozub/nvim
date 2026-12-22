@@ -75,11 +75,7 @@ local function diagnostics(options)
 end
 
 local function toggles(options)
-  vim.api.nvim_create_user_command('HlsearchToggle', function()
-    vim.cmd 'set hlsearch!'
-    vim.notify('search highlight ' .. (vim.o.hlsearch and 'enabled' or 'disabled'))
-  end, {})
-  vim.keymap.set('n', '<leader>h', ':HlsearchToggle<cr>', options)
+  vim.keymap.set('n', '<leader>h', '<cmd>nohlsearch<cr>', options)
 
   vim.api.nvim_create_user_command('ListToggle', function()
     vim.cmd 'set list!'
