@@ -58,6 +58,15 @@ function M.config()
     vim.opt.cursorlineopt = 'number'
   end
 
+  vim.api.nvim_create_autocmd('VimResized', {
+    callback = function()
+      if vim.wo.diff then
+        vim.cmd.wincmd '='
+      end
+    end,
+    group = vim.api.nvim_create_augroup('EvenDiffWindows', { clear = true }),
+  })
+
   vim.opt.backupdir:remove '.'
 
   local secrets = {
