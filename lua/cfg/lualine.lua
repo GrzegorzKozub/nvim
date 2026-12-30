@@ -6,19 +6,59 @@ local function buffer()
   return vim.fn.bufnr '%'
 end
 
-local function encoding_and_fileformat()
+local function format()
   return (vim.o.fileencoding == '' and '' or vim.o.fileencoding .. ' ')
     .. (vim.o.fileformat == 'unix' and 'lf' or 'crlf')
 end
 
-local function progress_and_location()
+local function cursor()
+  local selection = tostring(require 'lualine.components.selectioncount'())
   return string.format(
-    '%.f%s %d×%d', -- × u+00d7 multiplication sign
+    '%.f%s %d×%d%s', -- × u+00d7 multiplication sign
     100 * vim.fn.line '.' / vim.fn.line '$',
     '󱉸', -- 󱉸 nf-md-percent_outline
     vim.fn.line '.',
-    vim.fn.col '.'
+    vim.fn.col '.',
+    selection == '' and '' or ' ' .. selection:gsub('x', '×')
   )
+end
+
+local function recording()
+  local register = vim.fn.reg_recording()
+  return register == '' and '' or '@' .. register
+end
+
+local function refresh_on_recording()
+  vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
+    callback = function()
+      vim.schedule(require('lualine').refresh)
+    end,
+    group = vim.api.nvim_create_augroup('LualineRecording', { clear = true }),
+  })
+end
+
+local function search()
+  if vim.v.hlsearch == 0 then
+    return ''
+  end
+  local ok, count = pcall(vim.fn.searchcount, { maxcount = 999, timeout = 100 })
+  if not ok or (count.total or 0) == 0 or count.incomplete == 1 then -- 1 is timed out
+    return ''
+  end
+  local more = count.incomplete == 2 -- over maxcount
+  return string.format(
+    '%s󰿟%s', -- 󰿟 nf-md-slash_forward
+    count.current > count.maxcount and '>' .. count.maxcount or count.current,
+    more and '>' .. count.maxcount or count.total
+  )
+end
+
+local function recording_cond()
+  return recording() ~= ''
+end
+
+local function search_cond()
+  return search() ~= ''
 end
 
 local function contains(table, item)
@@ -38,7 +78,7 @@ local function filename_cond()
   return not contains({ 'netrw', 'qf', 'checkhealth' }, vim.o.filetype)
 end
 
-local function encoding_and_fileformat_cond()
+local function format_cond()
   return not contains({ 'checkhealth', 'help', 'netrw', 'qf' }, vim.o.filetype)
     and not (vim.o.buftype ~= '' and vim.o.buftype == 'terminal')
 end
@@ -106,6 +146,10 @@ function M.config()
     padding = 0,
   }
 
+  local function space_if(cond)
+    return vim.tbl_extend('force', space, { cond = cond })
+  end
+
   local filename = {
     'filename',
     symbols = {
@@ -152,8 +196,14 @@ function M.config()
         },
         filetype,
       },
-      lualine_y = { bubble { encoding_and_fileformat, cond = encoding_and_fileformat_cond } },
-      lualine_z = { space, bubble { progress_and_location } },
+      lualine_y = {
+        bubble { recording, cond = recording_cond, color = 'lualine_a_replace' },
+        space_if(recording_cond),
+        bubble { search, cond = search_cond, color = 'Search' },
+        space_if(search_cond),
+        bubble { format, cond = format_cond },
+      },
+      lualine_z = { space, bubble { cursor } },
     },
     inactive_sections = {
       lualine_a = {},
@@ -182,6 +232,8 @@ function M.config()
       lualine_z = {},
     },
   }
+
+  refresh_on_recording()
 end
 
 return M

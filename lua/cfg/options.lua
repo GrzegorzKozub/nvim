@@ -31,6 +31,7 @@ function M.config()
     pumheight = 16,
     scrolloff = 4,
     shiftwidth = 2,
+    showcmd = false, -- no pending keys and visual selection size
     showmatch = true,
     showmode = false,
     sidescrolloff = 8,
@@ -98,7 +99,7 @@ function M.config()
 
   vim.opt.completeopt:append 'fuzzy'
   vim.opt.diffopt:append { 'algorithm:histogram', 'context:3' } -- 'foldcolumn:0'
-  vim.opt.shortmess:append 'I'
+  vim.opt.shortmess:append 'ISq' -- no intro, search count and recording
   vim.opt.whichwrap:append '<,>,[,]'
 
   vim.cmd.language(vim.fn.has 'win32' == 1 and 'English_US' or 'en_US.utf8')
