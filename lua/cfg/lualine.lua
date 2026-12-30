@@ -13,9 +13,9 @@ end
 
 local function progress_and_location()
   return string.format(
-    '%.f%s %d %d',
+    '%.f%s %d×%d', -- × u+00d7 multiplication sign
     100 * vim.fn.line '.' / vim.fn.line '$',
-    '%%',
+    '󱉸', -- 󱉸 nf-md-percent_outline
     vim.fn.line '.',
     vim.fn.col '.'
   )

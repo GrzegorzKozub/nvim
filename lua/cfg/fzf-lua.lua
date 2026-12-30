@@ -130,7 +130,7 @@ function M.config()
           return s
         end,
       },
-      code_actions = { prompt = ' ' },
+      code_actions = { prompt = ' ' }, --  nf-fa-search
     },
     marks = { marks = '%a' },
   }

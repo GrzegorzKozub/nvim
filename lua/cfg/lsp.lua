@@ -13,7 +13,7 @@ local function floats()
     local bufnr, winnr = lsp(contents, syntax, opts, ...)
     local current = vim.api.nvim_get_current_win()
     vim.api.nvim_set_current_win(winnr)
-    vim.api.nvim_command [[ syntax match markdownLspHorizontalLine '─' conceal ]]
+    vim.api.nvim_command [[ syntax match markdownLspHorizontalLine '─' conceal ]] -- ─ u+2500 box drawings light horizontal
     vim.api.nvim_set_current_win(current)
     return bufnr, winnr
   end

@@ -14,8 +14,8 @@
 
 ([
   (task_list_marker_checked)
-] @conceal (#set! conceal " "))
+] @conceal (#set! conceal " ")) ;  nf-fa-check_square_o
 
 ([
   (task_list_marker_unchecked)
-] @conceal (#set! conceal "󰆢 "))
+] @conceal (#set! conceal "󰆢 ")) ; 󰆢 nf-md-crop_square
